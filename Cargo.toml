@@ -20,11 +20,17 @@ sha2 = "0.10"
 base64 = "0.22"
 zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 ring = "0.17"
-tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+# open-vsx-replay
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "signal", "sync"] }
 
 [[bin]]
 name = "open-vsx"
 path = "src/bin/open-vsx.rs"
+
+[[bin]]
+name = "open-vsx-replay"
+path = "src/bin/open-vsx-replay.rs"
 
 [lints.clippy]
 unwrap_used = "deny"

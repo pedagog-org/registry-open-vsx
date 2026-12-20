@@ -1,8 +1,10 @@
-//! The Open VSX registry interface for Pedagog.
+//! The Open VSX registry interface for Pedagog, and a replay of Open VSX for
+//! tests.
 
 mod api;
 mod fetch;
 mod lock;
+pub mod replay;
 mod signals;
 mod upstream;
 mod verify;
