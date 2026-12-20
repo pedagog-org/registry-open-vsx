@@ -1,0 +1,260 @@
+{
+  "open-vsx.org /api/-/public-key/14ccb407-4e79-41ed-be5a-6d608325c45a": {
+    "status": 200,
+    "content_type": "text/plain;charset=utf-8",
+    "body": "open-vsx.org/api/-/public-key/14ccb407-4e79-41ed-be5a-6d608325c45a.body"
+  },
+  "open-vsx.org /api/coenraads/bracket-pair-colorizer-2": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/coenraads/bracket-pair-colorizer-2.json"
+  },
+  "open-vsx.org /api/ms-python/debugpy": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/debugpy.json"
+  },
+  "open-vsx.org /api/ms-python/debugpy/linux-arm64/2026.6.0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/debugpy/linux-arm64/2026.6.0.json"
+  },
+  "open-vsx.org /api/ms-python/debugpy/linux-arm64/2026.6.0/file/ms-python.debugpy-2026.6.0@linux-arm64.sha256": {
+    "status": 302,
+    "location": "https://openvsx.eclipsecontent.org/ms-python/debugpy/linux-arm64/2026.6.0/ms-python.debugpy-2026.6.0@linux-arm64.sha256"
+  },
+  "open-vsx.org /api/ms-python/debugpy/linux-arm64/2026.6.0/file/ms-python.debugpy-2026.6.0@linux-arm64.sigzip": {
+    "status": 302,
+    "location": "https://openvsx.eclipsecontent.org/ms-python/debugpy/linux-arm64/2026.6.0/ms-python.debugpy-2026.6.0@linux-arm64.sigzip"
+  },
+  "open-vsx.org /api/ms-python/debugpy/linux-arm64/9.9.9": {
+    "status": 404,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/debugpy/linux-arm64/9.9.9.json"
+  },
+  "open-vsx.org /api/ms-python/debugpy/linux-x64/2026.6.0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/debugpy/linux-x64/2026.6.0.json"
+  },
+  "open-vsx.org /api/ms-python/debugpy/linux-x64/2026.6.0/file/ms-python.debugpy-2026.6.0@linux-x64.sha256": {
+    "status": 302,
+    "location": "https://openvsx.eclipsecontent.org/ms-python/debugpy/linux-x64/2026.6.0/ms-python.debugpy-2026.6.0@linux-x64.sha256"
+  },
+  "open-vsx.org /api/ms-python/debugpy/linux-x64/2026.6.0/file/ms-python.debugpy-2026.6.0@linux-x64.sigzip": {
+    "status": 302,
+    "location": "https://openvsx.eclipsecontent.org/ms-python/debugpy/linux-x64/2026.6.0/ms-python.debugpy-2026.6.0@linux-x64.sigzip"
+  },
+  "open-vsx.org /api/ms-python/debugpy/linux-x64/9.9.9": {
+    "status": 404,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/debugpy/linux-x64/9.9.9.json"
+  },
+  "open-vsx.org /api/ms-python/debugpy/universal/2026.6.0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/debugpy/universal/2026.6.0.json"
+  },
+  "open-vsx.org /api/ms-python/debugpy/universal/9.9.9": {
+    "status": 404,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/debugpy/universal/9.9.9.json"
+  },
+  "open-vsx.org /api/ms-python/python/linux-arm64/2026.14.0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/python/linux-arm64/2026.14.0.json"
+  },
+  "open-vsx.org /api/ms-python/python/linux-arm64/2026.14.0/file/ms-python.python-2026.14.0@linux-arm64.sha256": {
+    "status": 302,
+    "location": "https://openvsx.eclipsecontent.org/ms-python/python/linux-arm64/2026.14.0/ms-python.python-2026.14.0@linux-arm64.sha256"
+  },
+  "open-vsx.org /api/ms-python/python/linux-arm64/2026.14.0/file/ms-python.python-2026.14.0@linux-arm64.sigzip": {
+    "status": 302,
+    "location": "https://openvsx.eclipsecontent.org/ms-python/python/linux-arm64/2026.14.0/ms-python.python-2026.14.0@linux-arm64.sigzip"
+  },
+  "open-vsx.org /api/ms-python/python/linux-arm64/version-references?size=100&offset=0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/python/linux-arm64/version-references~size=100&offset=0.json"
+  },
+  "open-vsx.org /api/ms-python/python/linux-x64/2026.14.0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/python/linux-x64/2026.14.0.json"
+  },
+  "open-vsx.org /api/ms-python/python/linux-x64/2026.14.0/file/ms-python.python-2026.14.0@linux-x64.sha256": {
+    "status": 302,
+    "location": "https://openvsx.eclipsecontent.org/ms-python/python/linux-x64/2026.14.0/ms-python.python-2026.14.0@linux-x64.sha256"
+  },
+  "open-vsx.org /api/ms-python/python/linux-x64/2026.14.0/file/ms-python.python-2026.14.0@linux-x64.sigzip": {
+    "status": 302,
+    "location": "https://openvsx.eclipsecontent.org/ms-python/python/linux-x64/2026.14.0/ms-python.python-2026.14.0@linux-x64.sigzip"
+  },
+  "open-vsx.org /api/ms-python/python/linux-x64/version-references?size=100&offset=0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/python/linux-x64/version-references~size=100&offset=0.json"
+  },
+  "open-vsx.org /api/ms-python/python/universal/version-references?size=100&offset=0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/python/universal/version-references~size=100&offset=0.json"
+  },
+  "open-vsx.org /api/ms-python/vscode-pylance": {
+    "status": 404,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/vscode-pylance.json"
+  },
+  "open-vsx.org /api/ms-python/vscode-pylance/linux-arm64/version-references?size=100&offset=0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/vscode-pylance/linux-arm64/version-references~size=100&offset=0.json"
+  },
+  "open-vsx.org /api/ms-python/vscode-pylance/linux-x64/version-references?size=100&offset=0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/vscode-pylance/linux-x64/version-references~size=100&offset=0.json"
+  },
+  "open-vsx.org /api/ms-python/vscode-pylance/universal/version-references?size=100&offset=0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/vscode-pylance/universal/version-references~size=100&offset=0.json"
+  },
+  "open-vsx.org /api/ms-python/vscode-python-envs/linux-arm64/1.46.0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/vscode-python-envs/linux-arm64/1.46.0.json"
+  },
+  "open-vsx.org /api/ms-python/vscode-python-envs/linux-arm64/1.46.0/file/ms-python.vscode-python-envs-1.46.0@linux-arm64.sha256": {
+    "status": 302,
+    "location": "https://openvsx.eclipsecontent.org/ms-python/vscode-python-envs/linux-arm64/1.46.0/ms-python.vscode-python-envs-1.46.0@linux-arm64.sha256"
+  },
+  "open-vsx.org /api/ms-python/vscode-python-envs/linux-arm64/1.46.0/file/ms-python.vscode-python-envs-1.46.0@linux-arm64.sigzip": {
+    "status": 302,
+    "location": "https://openvsx.eclipsecontent.org/ms-python/vscode-python-envs/linux-arm64/1.46.0/ms-python.vscode-python-envs-1.46.0@linux-arm64.sigzip"
+  },
+  "open-vsx.org /api/ms-python/vscode-python-envs/linux-arm64/version-references?size=100&offset=0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/vscode-python-envs/linux-arm64/version-references~size=100&offset=0.json"
+  },
+  "open-vsx.org /api/ms-python/vscode-python-envs/linux-x64/1.46.0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/vscode-python-envs/linux-x64/1.46.0.json"
+  },
+  "open-vsx.org /api/ms-python/vscode-python-envs/linux-x64/1.46.0/file/ms-python.vscode-python-envs-1.46.0@linux-x64.sha256": {
+    "status": 302,
+    "location": "https://openvsx.eclipsecontent.org/ms-python/vscode-python-envs/linux-x64/1.46.0/ms-python.vscode-python-envs-1.46.0@linux-x64.sha256"
+  },
+  "open-vsx.org /api/ms-python/vscode-python-envs/linux-x64/1.46.0/file/ms-python.vscode-python-envs-1.46.0@linux-x64.sigzip": {
+    "status": 302,
+    "location": "https://openvsx.eclipsecontent.org/ms-python/vscode-python-envs/linux-x64/1.46.0/ms-python.vscode-python-envs-1.46.0@linux-x64.sigzip"
+  },
+  "open-vsx.org /api/ms-python/vscode-python-envs/linux-x64/version-references?size=100&offset=0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/vscode-python-envs/linux-x64/version-references~size=100&offset=0.json"
+  },
+  "open-vsx.org /api/ms-python/vscode-python-envs/universal/version-references?size=100&offset=0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/ms-python/vscode-python-envs/universal/version-references~size=100&offset=0.json"
+  },
+  "open-vsx.org /api/rust-lang/rust": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/rust-lang/rust.json"
+  },
+  "open-vsx.org /api/v2/-/query?extensionId=ms-python.debugpy&includeAllVersions=true&targetPlatform=linux-arm64&size=100&offset=0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/v2/-/query~extensionId=ms-python.debugpy&includeAllVersions=true&targetPlatform=linux-arm64&size=100&offset=0.json"
+  },
+  "open-vsx.org /api/v2/-/query?extensionId=ms-python.debugpy&includeAllVersions=true&targetPlatform=linux-x64&size=100&offset=0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/v2/-/query~extensionId=ms-python.debugpy&includeAllVersions=true&targetPlatform=linux-x64&size=100&offset=0.json"
+  },
+  "open-vsx.org /api/v2/-/query?extensionId=ms-python.debugpy&includeAllVersions=true&targetPlatform=universal&size=100&offset=0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/v2/-/query~extensionId=ms-python.debugpy&includeAllVersions=true&targetPlatform=universal&size=100&offset=0.json"
+  },
+  "open-vsx.org /api/v2/-/query?extensionId=ms-python.vscode-pylance&includeAllVersions=true&targetPlatform=linux-arm64&size=100&offset=0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/v2/-/query~extensionId=ms-python.vscode-pylance&includeAllVersions=true&targetPlatform=linux-arm64&size=100&offset=0.json"
+  },
+  "open-vsx.org /api/v2/-/query?extensionId=ms-python.vscode-pylance&includeAllVersions=true&targetPlatform=linux-x64&size=100&offset=0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/v2/-/query~extensionId=ms-python.vscode-pylance&includeAllVersions=true&targetPlatform=linux-x64&size=100&offset=0.json"
+  },
+  "open-vsx.org /api/v2/-/query?extensionId=ms-python.vscode-pylance&includeAllVersions=true&targetPlatform=universal&size=100&offset=0": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": "open-vsx.org/api/v2/-/query~extensionId=ms-python.vscode-pylance&includeAllVersions=true&targetPlatform=universal&size=100&offset=0.json"
+  },
+  "openvsx.eclipsecontent.org /ms-python/debugpy/linux-arm64/2026.6.0/ms-python.debugpy-2026.6.0@linux-arm64.sha256": {
+    "status": 200,
+    "content_type": "application/octet-stream",
+    "body": "openvsx.eclipsecontent.org/ms-python/debugpy/linux-arm64/2026.6.0/ms-python.debugpy-2026.6.0@linux-arm64.sha256.body"
+  },
+  "openvsx.eclipsecontent.org /ms-python/debugpy/linux-arm64/2026.6.0/ms-python.debugpy-2026.6.0@linux-arm64.sigzip": {
+    "status": 200,
+    "content_type": "application/octet-stream",
+    "body": "openvsx.eclipsecontent.org/ms-python/debugpy/linux-arm64/2026.6.0/ms-python.debugpy-2026.6.0@linux-arm64.sigzip.body"
+  },
+  "openvsx.eclipsecontent.org /ms-python/debugpy/linux-x64/2026.6.0/ms-python.debugpy-2026.6.0@linux-x64.sha256": {
+    "status": 200,
+    "content_type": "application/octet-stream",
+    "body": "openvsx.eclipsecontent.org/ms-python/debugpy/linux-x64/2026.6.0/ms-python.debugpy-2026.6.0@linux-x64.sha256.body"
+  },
+  "openvsx.eclipsecontent.org /ms-python/debugpy/linux-x64/2026.6.0/ms-python.debugpy-2026.6.0@linux-x64.sigzip": {
+    "status": 200,
+    "content_type": "application/octet-stream",
+    "body": "openvsx.eclipsecontent.org/ms-python/debugpy/linux-x64/2026.6.0/ms-python.debugpy-2026.6.0@linux-x64.sigzip.body"
+  },
+  "openvsx.eclipsecontent.org /ms-python/python/linux-arm64/2026.14.0/ms-python.python-2026.14.0@linux-arm64.sha256": {
+    "status": 200,
+    "content_type": "text/plain;charset=UTF-8",
+    "body": "openvsx.eclipsecontent.org/ms-python/python/linux-arm64/2026.14.0/ms-python.python-2026.14.0@linux-arm64.sha256.body"
+  },
+  "openvsx.eclipsecontent.org /ms-python/python/linux-arm64/2026.14.0/ms-python.python-2026.14.0@linux-arm64.sigzip": {
+    "status": 200,
+    "content_type": "application/zip",
+    "body": "openvsx.eclipsecontent.org/ms-python/python/linux-arm64/2026.14.0/ms-python.python-2026.14.0@linux-arm64.sigzip.body"
+  },
+  "openvsx.eclipsecontent.org /ms-python/python/linux-x64/2026.14.0/ms-python.python-2026.14.0@linux-x64.sha256": {
+    "status": 200,
+    "content_type": "text/plain;charset=UTF-8",
+    "body": "openvsx.eclipsecontent.org/ms-python/python/linux-x64/2026.14.0/ms-python.python-2026.14.0@linux-x64.sha256.body"
+  },
+  "openvsx.eclipsecontent.org /ms-python/python/linux-x64/2026.14.0/ms-python.python-2026.14.0@linux-x64.sigzip": {
+    "status": 200,
+    "content_type": "application/zip",
+    "body": "openvsx.eclipsecontent.org/ms-python/python/linux-x64/2026.14.0/ms-python.python-2026.14.0@linux-x64.sigzip.body"
+  },
+  "openvsx.eclipsecontent.org /ms-python/vscode-python-envs/linux-arm64/1.46.0/ms-python.vscode-python-envs-1.46.0@linux-arm64.sha256": {
+    "status": 200,
+    "content_type": "text/plain;charset=UTF-8",
+    "body": "openvsx.eclipsecontent.org/ms-python/vscode-python-envs/linux-arm64/1.46.0/ms-python.vscode-python-envs-1.46.0@linux-arm64.sha256.body"
+  },
+  "openvsx.eclipsecontent.org /ms-python/vscode-python-envs/linux-arm64/1.46.0/ms-python.vscode-python-envs-1.46.0@linux-arm64.sigzip": {
+    "status": 200,
+    "content_type": "application/zip",
+    "body": "openvsx.eclipsecontent.org/ms-python/vscode-python-envs/linux-arm64/1.46.0/ms-python.vscode-python-envs-1.46.0@linux-arm64.sigzip.body"
+  },
+  "openvsx.eclipsecontent.org /ms-python/vscode-python-envs/linux-x64/1.46.0/ms-python.vscode-python-envs-1.46.0@linux-x64.sha256": {
+    "status": 200,
+    "content_type": "text/plain;charset=UTF-8",
+    "body": "openvsx.eclipsecontent.org/ms-python/vscode-python-envs/linux-x64/1.46.0/ms-python.vscode-python-envs-1.46.0@linux-x64.sha256.body"
+  },
+  "openvsx.eclipsecontent.org /ms-python/vscode-python-envs/linux-x64/1.46.0/ms-python.vscode-python-envs-1.46.0@linux-x64.sigzip": {
+    "status": 200,
+    "content_type": "application/zip",
+    "body": "openvsx.eclipsecontent.org/ms-python/vscode-python-envs/linux-x64/1.46.0/ms-python.vscode-python-envs-1.46.0@linux-x64.sigzip.body"
+  }
+}
