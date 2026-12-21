@@ -76,7 +76,8 @@ fn one_call_per_process() {
         ProcessRunner::new(env!("CARGO_BIN_EXE_open-vsx")).env("OPEN_VSX_URL", url.clone()),
     );
     let (wanted, context) = lock_request();
-    let locked = block_on(client.lock(&wanted, &context)).unwrap();
+    let lock = block_on(client.lock(&wanted, &context)).unwrap();
+    let locked = &lock.locked;
     let ids: Vec<&str> = locked.iter().map(|l| l.id.as_str()).collect();
     assert_eq!(
         ids,
@@ -93,6 +94,11 @@ fn one_call_per_process() {
             .starts_with(&format!(
                 "{url}/api/ms-python/debugpy/linux-arm64/2026.6.0/file/"
             ))
+    );
+    assert_eq!(
+        lock.notes[0].id.as_deref(),
+        Some("ms-python.python"),
+        "Pylance is left out of its pack"
     );
     let versions = block_on(client.versions("ms-python.debugpy")).unwrap();
     assert_eq!(versions[0].version, "2026.6.0");
@@ -128,6 +134,10 @@ fn listening_over_http() {
         assert_eq!(
             answer["ok"]["locked"][0]["id"], "ms-python.debugpy",
             "{answer}"
+        );
+        assert_eq!(
+            answer["ok"]["notes"][0]["id"], "ms-python.python",
+            "the note on Pylance comes through: {answer}"
         );
         assert_eq!(
             answer["ok"]["locked"][0]["files"]["linux-x64"]["sha256"],

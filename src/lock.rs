@@ -1,6 +1,8 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 
-use pedagog_registry::v1::{Context, Download, Error, File, Locked, Provenance, Target, Wanted};
+use pedagog_registry::v1::{
+    Context, Download, Error, File, Lock, Locked, Note, Provenance, Target, Wanted,
+};
 use sha2::{Digest, Sha256};
 
 use crate::api::{Extension, Id, UNIVERSAL, platform};
@@ -15,12 +17,13 @@ pub const SIGNED: &str = "open-vsx-signature";
 const TRIES: usize = 10;
 
 /// The wanted versions and everything they need, each once: requested ones
-/// first, then their dependencies and pack members as found.
+/// first, then their dependencies and pack members as found. A pack member
+/// that can't be had is left out, with a note on its pack.
 pub async fn lock(
     upstream: &Upstream,
     wanted: &[Wanted],
     context: &Context,
-) -> Result<Vec<Locked>, Error> {
+) -> Result<Lock, Error> {
     let vscode = vscode(context)?;
     let targets = targets(context)?;
     let mut queue: VecDeque<Need> = VecDeque::new();
@@ -46,6 +49,7 @@ pub async fn lock(
     };
     let mut seen = BTreeSet::new();
     let mut chosen: Vec<Chosen> = Vec::new();
+    let mut notes: Vec<Note> = Vec::new();
     while let Some(need) = queue.pop_front() {
         if !seen.insert(need.id.to_ascii_lowercase()) {
             continue;
@@ -60,6 +64,7 @@ pub async fn lock(
                 Ok(found) => found,
                 Err(e @ (Error::NotFound { .. } | Error::Incompatible { .. })) => {
                     eprintln!("open-vsx: left {id} out of {of}'s pack: {e}");
+                    notes.push(left_out(&id, of, e));
                     continue;
                 }
                 Err(e) => return Err(e),
@@ -92,7 +97,25 @@ pub async fn lock(
         });
         queue.extend(children);
     }
-    locked(upstream, chosen).await
+    Ok(Lock {
+        locked: locked(upstream, chosen).await?,
+        notes,
+    })
+}
+
+/// The note on `pack` for a member left out of it.
+fn left_out(member: &Id, pack: &str, error: Error) -> Note {
+    let text = match error {
+        Error::NotFound { .. } => {
+            format!("Open VSX has no {member}, so it's left out of this pack")
+        }
+        Error::Incompatible { why } => format!("{member} is left out of this pack: {why}"),
+        other => format!("{member} is left out of this pack: {other}"),
+    };
+    Note {
+        id: Some(pack.to_owned()),
+        text,
+    }
 }
 
 struct Need {

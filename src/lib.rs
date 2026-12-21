@@ -13,7 +13,7 @@ mod versions;
 use std::path::Path;
 
 use pedagog_registry::v1::{
-    Context, Error, File, Locked, Registry, Signal, Verified, Version, Wanted,
+    Context, Error, File, Lock, Registry, Signal, Verified, Version, Wanted,
 };
 
 /// Where Open VSX is, when `OPEN_VSX_URL` doesn't say.
@@ -48,7 +48,7 @@ impl Registry for OpenVsx {
         versions::versions(&self.upstream, id).await
     }
 
-    async fn lock(&self, wanted: &[Wanted], context: &Context) -> Result<Vec<Locked>, Error> {
+    async fn lock(&self, wanted: &[Wanted], context: &Context) -> Result<Lock, Error> {
         lock::lock(&self.upstream, wanted, context).await
     }
 
@@ -70,7 +70,7 @@ impl Registry for OpenVsx {
 mod tests {
     use std::sync::OnceLock;
 
-    use pedagog_registry::v1::Target;
+    use pedagog_registry::v1::{Note, Target};
 
     use super::*;
     use crate::replay::Replay;
@@ -171,7 +171,8 @@ mod tests {
 
     #[test]
     fn lock_takes_dependencies_and_pack_members() {
-        let locked = block_on(open_vsx().lock(&debugpy("2026.6.0"), &both())).unwrap();
+        let Lock { locked, notes } =
+            block_on(open_vsx().lock(&debugpy("2026.6.0"), &both())).unwrap();
         let summary: Vec<(&str, &str, bool, Vec<&str>)> = locked
             .iter()
             .map(|l| {
@@ -184,7 +185,15 @@ mod tests {
             })
             .collect();
         // ms-python.python's pack also names ms-python.vscode-pylance, which
-        // isn't on Open VSX.
+        // isn't on Open VSX: left out, with a note.
+        assert_eq!(
+            notes,
+            [Note {
+                id: Some("ms-python.python".into()),
+                text: "Open VSX has no ms-python.vscode-pylance, so it's left out of this pack"
+                    .into(),
+            }]
+        );
         assert_eq!(
             summary,
             [
@@ -394,7 +403,15 @@ mod tests {
                 key: sum,
             }),
         );
-        let locked = block_on(synthetic.open_vsx().lock(&wanted("pack"), &both())).unwrap();
+        let Lock { locked, notes } =
+            block_on(synthetic.open_vsx().lock(&wanted("pack"), &both())).unwrap();
+        assert_eq!(
+            notes,
+            [Note {
+                id: Some("pedagog.pack".into()),
+                text: "Open VSX has no pedagog.gone, so it's left out of this pack".into(),
+            }]
+        );
         assert_eq!(locked.len(), 1);
         assert_eq!(locked[0].depends, Vec::<String>::new());
         let file = &locked[0].files[&Target::Any];
