@@ -1,0 +1,38 @@
+[package]
+name = "registry-open-vsx"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "The Open VSX registry interface for Pedagog"
+
+# Its own workspace, also when mounted inside Pedagog's as a submodule.
+[workspace]
+
+[dependencies]
+# The contract; a contract change means bumping the rev.
+pedagog-registry = { git = "https://github.com/pedagog-org/pedagog", rev = "d3ca40071d265944e3fe473667a07f1455c0f47a", features = ["listen"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+semver = "1"
+# verify
+sha2 = "0.10"
+base64 = "0.22"
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+ring = "0.17"
+# open-vsx-replay
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "signal", "sync"] }
+
+[[bin]]
+name = "open-vsx"
+path = "src/bin/open-vsx.rs"
+
+[[bin]]
+name = "open-vsx-replay"
+path = "src/bin/open-vsx-replay.rs"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

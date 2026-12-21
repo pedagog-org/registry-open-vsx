@@ -47,12 +47,15 @@ OPEN_VSX_REPLAY_LISTEN=127.0.0.1:8081 cargo run --bin open-vsx-replay &
 OPEN_VSX_URL=http://127.0.0.1:8081 cargo run --bin open-vsx -- listen
 ```
 
-The image runs `open-vsx listen` as a non-root user:
+The image runs `open-vsx listen` as a non-root user; an operation as its argument makes
+one call instead, as Pedagog's container runner does:
 
 ```sh
 podman build -t registry-open-vsx .
 podman run --rm -p 8080:8080 registry-open-vsx
 podman run --rm -p 8081:8080 --entrypoint open-vsx-replay registry-open-vsx
+echo '{"contract":1,"operation":"signals","ids":["rust-lang.rust"]}' \
+  | podman run --rm -i registry-open-vsx signals
 ```
 
 ## Environment
@@ -78,6 +81,9 @@ versions appear):
 ```sh
 rm -rf fixtures && OPEN_VSX_RECORD=1 cargo test
 ```
+
+`open-vsx-replay --record` does the same for whatever is asked of it, for recording
+calls the tests don't make.
 
 ## Licence
 
