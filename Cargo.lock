@@ -757,7 +757,7 @@ checksum = "7c87def4c32ab89d880effc9e097653c8da5d6ef28e6b539d313baaacfbafcbe"
 [[package]]
 name = "pedagog-registry"
 version = "0.0.0"
-source = "git+https://github.com/pedagog-org/pedagog?rev=d3ca40071d265944e3fe473667a07f1455c0f47a#d3ca40071d265944e3fe473667a07f1455c0f47a"
+source = "git+https://github.com/pedagog-org/pedagog?rev=e9f7ec3b8fb7e1b0b054a54b63352b09e41c2597#e9f7ec3b8fb7e1b0b054a54b63352b09e41c2597"
 dependencies = [
  "axum",
  "serde",
@@ -901,7 +901,7 @@ dependencies = [
 
 [[package]]
 name = "registry-open-vsx"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "axum",
  "base64 0.22.1",

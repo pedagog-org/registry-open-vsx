@@ -9,8 +9,9 @@ in the Pedagog repo).
   range.
 - `lock`: the files for the wanted versions, for the context's targets and `vscode`
   version, with their dependencies (`extensionDependencies`) and pack members
-  (`extensionPack`). A missing dependency is an error; a missing pack member is left out
-  and logged.
+  (`extensionPack`). A missing dependency is an error; a missing pack member is left out,
+  with a note on its pack in the answer (`ms-python.python`'s pack names Pylance, which
+  isn't on Open VSX).
 - `verify`: checks a downloaded VSIX against its sha256 and its Ed25519 signature
   (`.sigzip`), offline, with the key recorded in the lock.
 - `signals`: deprecated extensions and their replacements.

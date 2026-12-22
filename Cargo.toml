@@ -1,6 +1,6 @@
 [package]
 name = "registry-open-vsx"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 publish = false
 description = "The Open VSX registry interface for Pedagog"
@@ -10,7 +10,7 @@ description = "The Open VSX registry interface for Pedagog"
 
 [dependencies]
 # The contract; a contract change means bumping the rev.
-pedagog-registry = { git = "https://github.com/pedagog-org/pedagog", rev = "d3ca40071d265944e3fe473667a07f1455c0f47a", features = ["listen"] }
+pedagog-registry = { git = "https://github.com/pedagog-org/pedagog", rev = "e9f7ec3b8fb7e1b0b054a54b63352b09e41c2597", features = ["listen"] }
 reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
