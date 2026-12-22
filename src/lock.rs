@@ -1,7 +1,7 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 
 use pedagog_registry::v1::{
-    Context, Download, Error, File, Lock, Locked, Note, Provenance, Target, Wanted,
+    Context, Download, Error, File, Lock, Locked, Missing, Note, Provenance, Target, Wanted,
 };
 use sha2::{Digest, Sha256};
 
@@ -64,7 +64,7 @@ pub async fn lock(
                 Ok(found) => found,
                 Err(e @ (Error::NotFound { .. } | Error::Incompatible { .. })) => {
                     eprintln!("open-vsx: left {id} out of {of}'s pack: {e}");
-                    notes.push(left_out(&id, of, e));
+                    notes.push(left_out(&id, of, e, &context.missing));
                     continue;
                 }
                 Err(e) => return Err(e),
@@ -103,19 +103,49 @@ pub async fn lock(
     })
 }
 
-/// The note on `pack` for a member left out of it.
-fn left_out(member: &Id, pack: &str, error: Error) -> Note {
-    let text = match error {
+/// Why Open VSX lacks a package the recipes don't list.
+const UNLISTED: &str = "Open VSX doesn't have it; it may be licensed only for Microsoft's VS Code.\n\
+                        Search open-vsx.org for an alternative.";
+
+/// The note on `pack` for a member left out of it: why, from the recipes'
+/// list of what Open VSX lacks (`missing`) when it's there, and what to do.
+fn left_out(member: &Id, pack: &str, error: Error, missing: &BTreeMap<String, Missing>) -> Note {
+    let mut lines = vec![format!("{member} is left out.")];
+    match error {
         Error::NotFound { .. } => {
-            format!("Open VSX has no {member}, so it's left out of this pack")
+            let listed = missing
+                .iter()
+                .find(|(id, _)| id.eq_ignore_ascii_case(&member.to_string()))
+                .map(|(_, listed)| listed);
+            match listed {
+                Some(listed) => {
+                    lines.push(format!("Open VSX doesn't have it: {}", listed.why.trim()));
+                    lines.extend(listed.remedy.as_deref().map(|r| r.trim().to_owned()));
+                }
+                None => lines.push(UNLISTED.to_owned()),
+            }
         }
-        Error::Incompatible { why } => format!("{member} is left out of this pack: {why}"),
-        other => format!("{member} is left out of this pack: {other}"),
-    };
+        Error::Incompatible { why } => lines.push(sentence(&why)),
+        other => lines.push(sentence(&other.to_string())),
+    }
     Note {
         id: Some(pack.to_owned()),
-        text,
+        label: Some("extension pack".into()),
+        text: lines.join("\n"),
     }
+}
+
+/// `why` capitalised, ending in a full stop.
+fn sentence(why: &str) -> String {
+    let mut chars = why.trim().chars();
+    let mut text: String = match chars.next() {
+        Some(first) => first.to_uppercase().chain(chars).collect(),
+        None => String::new(),
+    };
+    if !text.ends_with('.') {
+        text.push('.');
+    }
+    text
 }
 
 struct Need {
@@ -617,6 +647,7 @@ mod tests {
                 .iter()
                 .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()))
                 .collect(),
+            missing: Default::default(),
         };
         assert_eq!(
             vscode(&context(&[("vscode", "1.127")], vec![])),
@@ -642,6 +673,68 @@ mod tests {
             targets(&context(&[], vec![Target::Other("linux-riscv64".into())])),
             Err(Error::Incompatible { .. })
         ));
+    }
+
+    #[test]
+    fn a_left_out_member_says_why_and_what_to_do() {
+        let pylance = Id::parse("ms-python.vscode-pylance").unwrap();
+        let missing: BTreeMap<String, Missing> = [(
+            "MS-Python.vscode-pylance".to_owned(),
+            Missing {
+                why: "Microsoft licenses Pylance only for its own VS Code.".into(),
+                remedy: Some(
+                    "For the same features, add detachhead.basedpyright (open source, on Open VSX)."
+                        .into(),
+                ),
+            },
+        )]
+        .into();
+        let gone = || Error::NotFound {
+            what: "ms-python.vscode-pylance on Open VSX".into(),
+        };
+        let listed = left_out(&pylance, "ms-python.python", gone(), &missing);
+        assert_eq!(listed.id.as_deref(), Some("ms-python.python"));
+        assert_eq!(listed.label.as_deref(), Some("extension pack"));
+        assert_eq!(
+            listed.text,
+            "ms-python.vscode-pylance is left out.\n\
+             Open VSX doesn't have it: Microsoft licenses Pylance only for its own VS Code.\n\
+             For the same features, add detachhead.basedpyright (open source, on Open VSX)."
+        );
+
+        let unlisted = left_out(&pylance, "ms-python.python", gone(), &BTreeMap::new());
+        assert_eq!(
+            unlisted.text,
+            "ms-python.vscode-pylance is left out.\n\
+             Open VSX doesn't have it; it may be licensed only for Microsoft's VS Code.\n\
+             Search open-vsx.org for an alternative."
+        );
+
+        let mut no_remedy = missing.clone();
+        if let Some(entry) = no_remedy.values_mut().next() {
+            entry.remedy = None;
+        }
+        assert_eq!(
+            left_out(&pylance, "ms-python.python", gone(), &no_remedy)
+                .text
+                .lines()
+                .count(),
+            2
+        );
+
+        let old = left_out(
+            &pylance,
+            "ms-python.python",
+            Error::Incompatible {
+                why: "no release of ms-python.vscode-pylance runs on vscode 1.127.0".into(),
+            },
+            &missing,
+        );
+        assert_eq!(
+            old.text,
+            "ms-python.vscode-pylance is left out.\n\
+             No release of ms-python.vscode-pylance runs on vscode 1.127.0."
+        );
     }
 
     #[test]

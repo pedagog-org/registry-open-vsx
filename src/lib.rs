@@ -70,7 +70,9 @@ impl Registry for OpenVsx {
 mod tests {
     use std::sync::OnceLock;
 
-    use pedagog_registry::v1::{Note, Target};
+    use std::collections::BTreeMap;
+
+    use pedagog_registry::v1::{Missing, Note, Target};
 
     use super::*;
     use crate::replay::Replay;
@@ -121,7 +123,23 @@ mod tests {
         Context {
             targets: targets.to_vec(),
             requires: [("vscode".into(), vscode.into())].into(),
+            missing: Default::default(),
         }
+    }
+
+    /// What the recipes say Open VSX lacks: Pylance, with why and instead.
+    fn pylance_listed() -> BTreeMap<String, Missing> {
+        [(
+            "ms-python.vscode-pylance".into(),
+            Missing {
+                why: "Microsoft licenses Pylance only for its own VS Code.".into(),
+                remedy: Some(
+                    "For the same features, add detachhead.basedpyright (open source, on Open VSX)."
+                        .into(),
+                ),
+            },
+        )]
+        .into()
     }
 
     fn debugpy(version: &str) -> Vec<Wanted> {
@@ -171,8 +189,12 @@ mod tests {
 
     #[test]
     fn lock_takes_dependencies_and_pack_members() {
+        let listed = Context {
+            missing: pylance_listed(),
+            ..both()
+        };
         let Lock { locked, notes } =
-            block_on(open_vsx().lock(&debugpy("2026.6.0"), &both())).unwrap();
+            block_on(open_vsx().lock(&debugpy("2026.6.0"), &listed)).unwrap();
         let summary: Vec<(&str, &str, bool, Vec<&str>)> = locked
             .iter()
             .map(|l| {
@@ -185,12 +207,15 @@ mod tests {
             })
             .collect();
         // ms-python.python's pack also names ms-python.vscode-pylance, which
-        // isn't on Open VSX: left out, with a note.
+        // isn't on Open VSX: left out, with a note saying why from the list.
         assert_eq!(
             notes,
             [Note {
                 id: Some("ms-python.python".into()),
-                text: "Open VSX has no ms-python.vscode-pylance, so it's left out of this pack"
+                label: Some("extension pack".into()),
+                text: "ms-python.vscode-pylance is left out.\n\
+                       Open VSX doesn't have it: Microsoft licenses Pylance only for its own VS Code.\n\
+                       For the same features, add detachhead.basedpyright (open source, on Open VSX)."
                     .into(),
             }]
         );
@@ -409,7 +434,11 @@ mod tests {
             notes,
             [Note {
                 id: Some("pedagog.pack".into()),
-                text: "Open VSX has no pedagog.gone, so it's left out of this pack".into(),
+                label: Some("extension pack".into()),
+                text: "pedagog.gone is left out.\n\
+                       Open VSX doesn't have it; it may be licensed only for Microsoft's VS Code.\n\
+                       Search open-vsx.org for an alternative."
+                    .into(),
             }]
         );
         assert_eq!(locked.len(), 1);
