@@ -10,8 +10,11 @@ in the Pedagog repo).
 - `lock`: the files for the wanted versions, for the context's targets and `vscode`
   version, with their dependencies (`extensionDependencies`) and pack members
   (`extensionPack`). A missing dependency is an error; a missing pack member is left out,
-  with a note on its pack in the answer (`ms-python.python`'s pack names Pylance, which
-  isn't on Open VSX).
+  with a note on its pack (`extension pack ms-python.python`) in the answer. The note
+  says why and what to do from the context's `missing` (the recipe's list of what Open
+  VSX lacks, such as Pylance, which Microsoft licenses only for its own VS Code), or
+  else that it may be licensed only for Microsoft's VS Code and to search open-vsx.org
+  for an alternative.
 - `verify`: checks a downloaded VSIX against its sha256 and its Ed25519 signature
   (`.sigzip`), offline, with the key recorded in the lock.
 - `signals`: deprecated extensions and their replacements.

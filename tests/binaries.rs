@@ -7,7 +7,7 @@
 use std::io::{BufRead, BufReader};
 use std::process::{Child, Command, Stdio};
 
-use pedagog_registry::v1::{Client, Context, ProcessRunner, Target, Wanted};
+use pedagog_registry::v1::{Client, Context, Missing, ProcessRunner, Target, Wanted};
 
 /// A child process, killed when dropped.
 struct Running(Child);
@@ -65,6 +65,14 @@ fn lock_request() -> (Vec<Wanted>, Context) {
         Context {
             targets: vec![Target::LinuxArm64, Target::LinuxX64],
             requires: [("vscode".into(), "1.127.0".into())].into(),
+            missing: [(
+                "ms-python.vscode-pylance".into(),
+                Missing {
+                    why: "Microsoft licenses Pylance only for its own VS Code.".into(),
+                    remedy: Some("For the same features, add detachhead.basedpyright.".into()),
+                },
+            )]
+            .into(),
         },
     )
 }
@@ -99,6 +107,11 @@ fn one_call_per_process() {
         lock.notes[0].id.as_deref(),
         Some("ms-python.python"),
         "Pylance is left out of its pack"
+    );
+    assert!(
+        lock.notes[0].text.ends_with("add detachhead.basedpyright."),
+        "with the recipes' remedy: {}",
+        lock.notes[0].text
     );
     let versions = block_on(client.versions("ms-python.debugpy")).unwrap();
     assert_eq!(versions[0].version, "2026.6.0");
@@ -138,6 +151,10 @@ fn listening_over_http() {
         assert_eq!(
             answer["ok"]["notes"][0]["id"], "ms-python.python",
             "the note on Pylance comes through: {answer}"
+        );
+        assert_eq!(
+            answer["ok"]["notes"][0]["label"], "extension pack",
+            "{answer}"
         );
         assert_eq!(
             answer["ok"]["locked"][0]["files"]["linux-x64"]["sha256"],
